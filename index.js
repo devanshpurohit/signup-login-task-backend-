@@ -11,13 +11,18 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// MongoDB connection
+// Diagnostic route
+app.get('/', (req, res) => {
+  res.send('Server is running');
+});
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
 
 // Routes
 app.post('/api/signup', async (req, res) => {
+  console.log('Signup hit');
   try {
     const { username, phone, password } = req.body;
     if (!username || !phone || !password) return res.status(400).json({ message: 'Missing fields' });
@@ -36,6 +41,7 @@ app.post('/api/signup', async (req, res) => {
 });
 
 app.post('/api/login', async (req, res) => {
+  console.log('Login hit');
   try {
     const { username, password } = req.body;
     const user = await User.findOne({ username });
